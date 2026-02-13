@@ -1,0 +1,601 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <title>FourPrime | Garage - Ferrari F8 Spider</title>
+    <style>
+        /* ======= BASE E RESET ======= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%) !important;
+            min-height: 100vh;
+            font-family: 'Mulish', sans-serif;
+            position: relative;
+            color: #eaeaea;
+        }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.2) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.15) 0%, transparent 50%);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+        /* ======= CARROSSEL PREMIUM ======= */
+        .premium-carousel {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+            position: relative;
+        }
+
+            .premium-carousel::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #ff0000, #ff4444, #ff0000);
+                z-index: 3;
+            }
+
+        .carousel-inner {
+            border-radius: 20px;
+        }
+
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 20px;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+            .carousel-control-prev:hover,
+            .carousel-control-next:hover {
+                opacity: 1;
+                transform: translateY(-50%) scale(1.15);
+                background: #ff0000;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+            }
+
+        /* ======= CARDS PREMIUM ======= */
+        .premium-card {
+            background: rgba(21, 21, 21, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.25), 0 5px 15px rgba(255, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+            .premium-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #ff0000, #ff4444, #ff0000);
+                z-index: 2;
+            }
+
+            .premium-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 25px 50px rgba(255, 0, 0, 0.4);
+                border-color: rgba(255, 0, 0, 0.6);
+            }
+
+        /* ======= INFORMAÇÕES DO VEÍCULO ======= */
+        .vehicle-header {
+            margin-bottom: 30px;
+        }
+
+        .vehicle-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.2rem;
+            color: #ffcccc;
+            text-shadow: 0 4px 20px rgba(255, 0, 0, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 18px;
+            font-size: 2.4rem;
+            font-weight: 900;
+            display: inline-block;
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+            .price-tag::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+                transform: rotate(45deg);
+                animation: shine 2s infinite;
+            }
+
+        /* ======= BOTÃO FAVORITO ======= */
+        .favorite-btn {
+            background: rgba(40, 40, 40, 0.9);
+            border: 1px solid rgba(255, 0, 0, 0.6);
+            color: #ffcccc;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+            .favorite-btn:hover {
+                background: linear-gradient(135deg, #ff0000, #cc0000);
+                color: white;
+                border-color: transparent;
+                transform: translateY(-3px);
+                box-shadow: 0 12px 25px rgba(255, 0, 0, 0.4);
+            }
+
+        /* ======= ESPECIFICAÇÕES ======= */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .spec-item {
+            background: rgba(40, 40, 40, 0.7);
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #ff0000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+            .spec-item:hover {
+                background: rgba(255, 0, 0, 0.15);
+                transform: translateX(8px);
+                border-color: rgba(255, 0, 0, 0.4);
+                box-shadow: 0 8px 20px rgba(255, 0, 0, 0.2);
+            }
+
+        .spec-label {
+            color: #ffcccc;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .spec-value {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+        }
+
+        /* ======= COMPARAÇÃO DE PREÇOS ======= */
+        .comparison-card {
+            background: rgba(21, 21, 21, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(255, 0, 0, 0.3);
+        }
+
+        .comparison-title {
+            color: #ffcccc;
+            font-weight: 800;
+            margin-bottom: 30px;
+            font-size: 1.6rem;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .price-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .price-column {
+            padding: 28px;
+            border-radius: 18px;
+            background: rgba(40, 40, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .price-column:hover {
+                background: rgba(255, 0, 0, 0.15);
+                border-color: rgba(255, 0, 0, 0.6);
+                transform: translateY(-8px);
+                box-shadow: 0 15px 30px rgba(255, 0, 0, 0.3);
+            }
+
+        .price-amount {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(255, 0, 0, 0.4);
+        }
+
+        .price-source {
+            color: #ff0000;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .price-description {
+            color: #ffcccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* ======= BADGES ======= */
+        .vehicle-badge {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ======= DESTAQUES ======= */
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.15), rgba(204, 0, 0, 0.1));
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 18px;
+            padding: 25px;
+            margin-top: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+        }
+
+            .feature-icon i {
+                color: white;
+                font-size: 1.6rem;
+            }
+
+ 
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* ======= SEÇÕES ======= */
+        .section-spacing {
+            padding: 70px 0;
+        }
+
+        /* ======= BOTÕES DE AÇÃO ======= */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            border: none;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+            .btn-premium:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 15px 40px rgba(255, 0, 0, 0.6);
+                color: white;
+            }
+
+        .btn-outline-premium {
+            background: transparent;
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            padding: 18px 35px;
+            border-radius: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .btn-outline-premium:hover {
+                background: #ff0000;
+                color: white;
+                transform: translateY(-4px);
+                box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+            }
+
+        .text-glow {
+            color: #ffcccc;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Conteúdo principal -->
+    <main class="flex-grow-1">
+        <section class="section-spacing">
+            <div class="container">
+                <div class="row align-items-start">
+                    <!-- Coluna do Carrossel -->
+                    <div class="col-lg-7 mb-4 fade-in-up">
+                        <div id="carouselExample" class="carousel slide premium-carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="/img/ferrari f8 spider/1.webp" class="d-block w-100" alt="Ferrari F8 Spider">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="/img/ferrari f8 spider/2.webp" class="d-block w-100" alt="Ferrari F8 Spider">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="/img/ferrari f8 spider/3.webp" class="d-block w-100" alt="Ferrari F8 Spider">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="/img/ferrari f8 spider/4.webp" class="d-block w-100" alt="Ferrari F8 Spider">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="/img/ferrari f8 spider/5.webp" class="d-block w-100" alt="Ferrari F8 Spider">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Coluna de Informações -->
+                    <div class="col-lg-5 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="vehicle-header">
+                            <h1 class="vehicle-title">FERRARI F8 SPIDER</h1>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="vehicle-badge">CONVERSÍVEL</span>
+                                <span class="vehicle-badge">ESPORTIVO</span>
+                                <span class="vehicle-badge">EXCLUSIVO</span>
+                            </div>
+                            <div class="price-tag mb-4">
+                                R$ 3.950.000
+                            </div>
+                            <a href="#" class="favorite-btn">
+                                <i class="bi bi-heart"></i> Adicionar aos Favoritos
+                            </a>
+                        </div>
+
+                        <div class="premium-card p-4">
+                            <h4 class="text-glow mb-4">Especificações Técnicas</h4>
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <div class="spec-label">Cidade</div>
+                                    <div class="spec-value">SÃO PAULO - SP</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Carroceria</div>
+                                    <div class="spec-value">Conversível</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Ano</div>
+                                    <div class="spec-value">2022</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Quilometragem</div>
+                                    <div class="spec-value">5.000 km</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Combustível</div>
+                                    <div class="spec-value">Gasolina</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Cor</div>
+                                    <div class="spec-value">Vermelha</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Aceita Troca</div>
+                                    <div class="spec-value">Sim</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Câmbio</div>
+                                    <div class="spec-value">Automático</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Licenciado</div>
+                                    <div class="spec-value">Sim</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <a href="#" class="btn-premium">
+                                <i class="bi bi-whatsapp"></i> Entrar em Contato
+                            </a>
+                            <a href="#" class="btn-outline-premium">
+                                <i class="bi bi-calendar-check"></i> Agendar Test Drive
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparação de Preços -->
+                <div class="row mt-5 fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="col-12">
+                        <div class="comparison-card">
+                            <h4 class="comparison-title">Compare os Preços</h4>
+                            <div class="price-comparison">
+                                <!-- Valor Anunciado -->
+                                <div class="price-column">
+                                    <div class="price-source">Valor Anunciado</div>
+                                    <div class="price-amount">R$ 3.950.000</div>
+                                    <div class="price-description">
+                                        Preço especial FourPrime<br>Condição exclusiva
+                                    </div>
+                                </div>
+
+                                <!-- Webmotors -->
+                                <div class="price-column">
+                                    <div class="price-source">Webmotors</div>
+                                    <div class="price-amount">R$ 4.196.666</div>
+                                    <div class="price-description">
+                                        Valor médio de carros iguais<br>anunciado na Webmotors
+                                    </div>
+                                </div>
+
+                                <!-- FIPE -->
+                                <div class="price-column">
+                                    <div class="price-source">Tabela FIPE</div>
+                                    <div class="price-amount">R$ 4.216.550</div>
+                                    <div class="price-description">
+                                        Valor de referência<br>na Tabela FIPE
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <p class="text-muted-custom small">
+                                    Consulte aqui <strong class="text-glow">FERRARI F8 SPIDER</strong> na tabela <strong>FIPE Webmotors</strong> do seu estado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Interatividade dos botões de favorito
+        document.addEventListener('DOMContentLoaded', function() {
+            const favoriteBtn = document.querySelector('.favorite-btn');
+
+            favoriteBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+
+                if (icon.classList.contains('bi-heart')) {
+                    icon.classList.remove('bi-heart');
+                    icon.classList.add('bi-heart-fill');
+                    this.style.background = 'linear-gradient(135deg, #990100, #660000)';
+                    this.style.color = 'white';
+                    this.innerHTML = '<i class="bi bi-heart-fill"></i> Adicionado aos Favoritos';
+                } else {
+                    icon.classList.remove('bi-heart-fill');
+                    icon.classList.add('bi-heart');
+                    this.style.background = 'rgba(26, 26, 26, 0.8)';
+                    this.style.color = '#cfcfcf';
+                    this.innerHTML = '<i class="bi bi-heart"></i> Adicionar aos Favoritos';
+                }
+            });
+
+            // Efeito de parallax suave no carrossel
+            const carousel = document.querySelector('.premium-carousel');
+            if (carousel) {
+                carousel.addEventListener('mousemove', function(e) {
+                    const x = e.clientX / window.innerWidth;
+                    const y = e.clientY / window.innerHeight;
+
+                    const images = this.querySelectorAll('.carousel-item img');
+                    images.forEach(img => {
+                        img.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
